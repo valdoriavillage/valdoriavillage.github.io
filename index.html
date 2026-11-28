@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Valdoria Village · every follower gets a house</title>
 <meta name="description" content="Valdoria is an old wooden Chinese mountain village that grows one follower at a time. Follow @valdoria.village on Instagram and get your own house. Find your house here.">
 <meta property="og:title" content="Valdoria Village">
@@ -75,24 +75,80 @@ body.walking #stick{display:block}body.walking #hint{display:block}
 @media(max-width:760px){
  h1{font-size:22px}.sub{display:none}#title{left:8px;top:8px;padding:10px 12px;max-width:none;right:8px}
  .count{margin-top:4px}
- #find{top:auto;bottom:266px;left:8px;right:8px;width:auto;padding:10px}
- #bar{top:auto;bottom:78px;left:8px;transform:none;right:8px;padding:5px;gap:5px;flex-direction:column;align-items:stretch}
- #bar .grp{justify-content:space-between}#bar .grp+.grp{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:5px}
- #bar button{flex:1;min-width:0;min-height:46px;padding:2px}#bar button span{font-size:10px}
  #wish{display:none}
- #time{left:8px;right:8px;width:auto;transform:none;bottom:194px;padding:5px 8px}#time button{min-height:40px}#tlLab{font-size:12px}
  #music{left:8px;right:8px;bottom:8px;width:auto;padding:7px 8px}
  #music h2,#music .note,#track{display:none}#music .row{flex-wrap:nowrap}
  #demo{bottom:auto;top:64px;left:16px;transform:none;font-size:11px}
  .try{display:none}
  body.walking #find,body.walking #music,body.walking #time{display:none}
- #stick{bottom:200px}
  #hint{top:70px;white-space:normal;width:calc(100vw - 16px);text-align:center}
 }
 @media(prefers-reduced-motion:reduce){#veil{transition:none}}
 body.reel > *:not(#c):not(script){display:none!important}
 body.live #demo,body.live #music{display:none!important}
 #title a{color:var(--gold,#e2b85c);text-decoration:none;font-weight:600}#title a:hover{text-decoration:underline}
+.help{margin:6px 0 0;font-size:12px;color:var(--dim)}.help .t{display:none}@media (hover:none),(pointer:coarse){.help .m{display:none}.help .t{display:inline}}
+
+/* control bar: weather and time menus */
+#bar{gap:6px;padding:6px;flex-wrap:nowrap;z-index:8}
+#bar>button,#bar .ddb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;min-width:66px;padding:4px 8px;font-size:12px;font-weight:600;position:relative}
+#bar .ic{display:flex;font-weight:inherit}
+.dd{position:relative;display:flex}
+.car{position:absolute;right:6px;top:7px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;opacity:.55}
+.dd.open .ddb{border-color:var(--jade);background:#3a332b}
+.pop{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);display:none;grid-template-columns:repeat(3,68px);gap:6px;padding:8px;background:rgba(36,30,25,.97);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.5);z-index:6}
+#tmDD .pop{grid-template-columns:repeat(4,68px)}
+.dd.open .pop{display:grid}
+.pop button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:4px;font-size:12px}
+.pop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+svg.pi{width:20px;height:20px;fill:currentColor;stroke:none}
+#tlPlay,#play{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:0}
+.ig{display:none}
+#tip{display:none}
+#msg:empty{display:none}
+input[type=search]{flex:1;font:16px "Alegreya Sans",sans-serif;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink);min-height:44px;-webkit-appearance:none;appearance:none}
+input[type=search]::-webkit-search-cancel-button{display:none}
+@media(max-width:760px){
+ #title{left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));padding:8px 12px;display:flex;align-items:center;gap:10px;max-width:none;border-radius:12px}
+ #title h1{font-size:19px}#title .count{margin:0;font-size:14px;display:flex;align-items:baseline;gap:4px;flex:1;white-space:nowrap}#title .count b{font-size:17px}
+ .ig{display:inline;margin-left:auto;font-size:13px;color:#e2b85c;text-decoration:none;font-weight:600}
+ #find{top:calc(60px + env(safe-area-inset-top));bottom:auto;left:8px;right:8px;width:auto;padding:6px}
+ #find form{gap:6px}#find button{min-width:64px}#msg{margin:6px 4px 2px;font-size:14px}
+ .help{display:none}
+ #time{left:8px;right:8px;width:auto;transform:none;bottom:calc(78px + env(safe-area-inset-bottom));padding:6px 8px 4px}
+ #tlLab{font-size:12px;margin:0 2px}
+ #bar{top:auto;bottom:calc(8px + env(safe-area-inset-bottom));left:8px;right:8px;transform:none;flex-direction:row;justify-content:space-between;padding:6px;gap:6px}
+ #bar>button,#bar .dd{flex:1;min-width:0}#bar .ddb{width:100%;min-width:0}#bar>button,#bar .ddb{min-height:54px;font-size:12px}
+ .pop{top:auto;bottom:calc(100% + 12px);left:0;transform:none;grid-template-columns:repeat(3,72px)}
+ #tmDD .pop{grid-template-columns:repeat(2,80px)}
+ #stick{bottom:150px}
+ #tip{display:block;position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;padding:7px 14px;border-radius:20px;background:rgba(31,26,22,.85);border:1px solid var(--line);font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .8s}
+ #tip.gone{opacity:0}
+ body.walking #tip{display:none}
+}
+#hint .t{display:none}@media (hover:none),(pointer:coarse){#hint .m{display:none}#hint .t{display:inline}}
+#time{display:none!important}
+
+/* village radio */
+#bar>a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;min-width:66px;padding:4px 8px;font:600 12px "Alegreya Sans",sans-serif;border-radius:8px;border:1px solid var(--line);background:var(--oak2);color:var(--ink);text-decoration:none}
+#bar>a:hover{border-color:#e23b2e}
+#bar svg.yt{width:24px;height:22px}
+
+@media(max-width:760px){
+ #bar{gap:4px;padding:5px}
+ #bar>button,#bar .ddb,#bar>a{min-height:54px;font-size:11px;padding:3px 2px;min-width:0;flex:1}
+ #bar .car{right:3px;top:5px}
+ #tip{bottom:auto!important;top:calc(116px + env(safe-area-inset-top))}
+}
+
+/* the live video is itself the music button */
+#bar>button.vt{position:relative;overflow:hidden;padding:0;min-width:84px;background:#000;border-color:#e23b2e}
+#bar>button.vt iframe{position:absolute;left:50%;top:50%;width:178%;height:100%;transform:translate(-50%,-50%);border:0;pointer-events:none}
+#bar>button.vt .live{position:absolute;left:3px;top:3px;font:700 8px/1 "Alegreya Sans",sans-serif;letter-spacing:.05em;background:#e23b2e;color:#fff;padding:2px 3px;border-radius:3px}
+#bar>button.vt .pz{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}
+#bar>button.vt .pz svg{width:22px;height:22px;fill:#fff;stroke:none}
+#bar>button.vt:not(.on) .pz{display:flex}#bar>button.vt:not(.on){border-color:var(--line)}
+@media(max-width:760px){#bar>button.vt{min-width:0;flex:1.25}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -103,23 +159,29 @@ body.live #demo,body.live #music{display:none!important}
 <section class="board" id="title">
  <h1>Valdoria</h1>
  <p class="sub">An old mountain village on the river. Every follower of <a href="https://www.instagram.com/valdoria.village/" target="_blank" rel="noopener">@valdoria.village</a> gets a house.</p>
- <p class="count"><b id="n">0</b> settlers · Day <span id="dayN">1</span></p>
+ <p class="count"><b id="n">0</b> settlers · Day <span id="dayN">1</span><a class="ig" href="https://www.instagram.com/valdoria.village/" target="_blank" rel="noopener">@valdoria.village</a></p>
 </section>
 
 <div class="board" id="bar">
- <div class="grp" role="group" aria-label="Weather"><button data-w="sun" class="on" title="Sunny" aria-label="Sunny"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><span>Sunny</span></button><button data-w="cloud" title="Cloudy" aria-label="Cloudy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.2A3.4 3.4 0 0 0 7 18z"/></svg><span>Cloudy</span></button><button data-w="rain" title="Rain" aria-label="Rain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14h10.5a3.6 3.6 0 0 0 .4-7.2 5 5 0 0 0-9.7 1.1A3.1 3.1 0 0 0 7 14z"/><path d="M8.5 17l-1 3M12.5 17l-1 3M16.5 17l-1 3"/></svg><span>Rain</span></button><button data-w="snow" title="Snow" aria-label="Snow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.8 4.5L12 6.5l2.2-2M9.8 19.5L12 17.5l2.2 2"/></svg><span>Snow</span></button><button data-w="mist" title="Mist" aria-label="Mist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-2 6 2 9 0s6 2 9 0M3 12.5c3-2 6 2 9 0s6 2 9 0M3 17c3-2 6 2 9 0s6 2 9 0"/></svg><span>Mist</span></button><button data-w="auto" title="Auto" aria-label="Auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 9A8 8 0 0 0 5 7.5M4.5 15A8 8 0 0 0 19 16.5"/><path d="M5 3.5v4h4M19 20.5v-4h-4"/></svg><span>Auto</span></button></div>
- <div class="grp" role="group" aria-label="Time of day"><button data-t="morning" title="Morning" aria-label="Morning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7.5 18a4.5 4.5 0 0 1 9 0"/><path d="M12 6v5M9.5 8.5L12 6l2.5 2.5M4.6 12.6l1.6 1.2M19.4 12.6l-1.6 1.2"/></svg><span>Morning</span></button><button data-t="day" class="on" title="Day" aria-label="Day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.8"/><path d="M12 2v1.8M5 9H3.2M20.8 9H19M7 4l1.2 1.2M17 4l-1.2 1.2"/><path d="M3 19h18"/></svg><span>Day</span></button><button data-t="golden" title="Golden" aria-label="Golden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M6.5 17a5.5 5.5 0 0 1 11 0"/><path d="M12 7.5v2M5.5 10.5l1.4 1.4M18.5 10.5l-1.4 1.4M3 21h18" /></svg><span>Golden</span></button><button data-t="night" title="Night" aria-label="Night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5a8 8 0 1 0 5 12.8A6.8 6.8 0 0 1 15.5 3.5z"/><path d="M6.5 4.5v2.4M5.3 5.7h2.4"/></svg><span>Night</span></button><button id="walkB" aria-pressed="false" title="Walk" aria-label="Walk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M11 21l2-6-2.5-2.5 1-4 3 2.5 3 1M7.5 12l2-4.5 2.5.5M13 15l3 6"/></svg><span>Walk</span></button><button id="names" aria-pressed="true" class="on" title="Names" aria-label="Names"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg><span>Names</span></button></div>
+ <div class="dd" id="wxDD"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false" aria-label="Weather"><b class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></b><span>Sunny</span><i class="car" aria-hidden="true"></i></button><div class="pop" role="menu" aria-label="Weather"><button data-w="sun" class="on" title="Sunny" aria-label="Sunny" role="menuitemradio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><span>Sunny</span></button><button data-w="cloud" title="Cloudy" aria-label="Cloudy" role="menuitemradio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.2A3.4 3.4 0 0 0 7 18z"/></svg><span>Cloudy</span></button><button data-w="rain" title="Rain" aria-label="Rain" role="menuitemradio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14h10.5a3.6 3.6 0 0 0 .4-7.2 5 5 0 0 0-9.7 1.1A3.1 3.1 0 0 0 7 14z"/><path d="M8.5 17l-1 3M12.5 17l-1 3M16.5 17l-1 3"/></svg><span>Rain</span></button><button data-w="snow" title="Snow" aria-label="Snow" role="menuitemradio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.8 4.5L12 6.5l2.2-2M9.8 19.5L12 17.5l2.2 2"/></svg><span>Snow</span></button><button data-w="mist" title="Mist" aria-label="Mist" role="menuitemradio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-2 6 2 9 0s6 2 9 0M3 12.5c3-2 6 2 9 0s6 2 9 0M3 17c3-2 6 2 9 0s6 2 9 0"/></svg><span>Mist</span></button><button data-w="auto" title="Auto" aria-label="Auto" role="menuitemradio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 9A8 8 0 0 0 5 7.5M4.5 15A8 8 0 0 0 19 16.5"/><path d="M5 3.5v4h4M19 20.5v-4h-4"/></svg><span>Auto</span></button></div></div>
+ <div class="dd" id="tmDD"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false" aria-label="Time of day"><b class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.8"/><path d="M12 2v1.8M5 9H3.2M20.8 9H19M7 4l1.2 1.2M17 4l-1.2 1.2"/><path d="M3 19h18"/></svg></b><span>Day</span><i class="car" aria-hidden="true"></i></button><div class="pop" role="menu" aria-label="Time of day"><button data-t="morning" title="Morning" aria-label="Morning" role="menuitemradio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7.5 18a4.5 4.5 0 0 1 9 0"/><path d="M12 6v5M9.5 8.5L12 6l2.5 2.5M4.6 12.6l1.6 1.2M19.4 12.6l-1.6 1.2"/></svg><span>Morning</span></button><button data-t="day" class="on" title="Day" aria-label="Day" role="menuitemradio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.8"/><path d="M12 2v1.8M5 9H3.2M20.8 9H19M7 4l1.2 1.2M17 4l-1.2 1.2"/><path d="M3 19h18"/></svg><span>Day</span></button><button data-t="golden" title="Golden" aria-label="Golden" role="menuitemradio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M6.5 17a5.5 5.5 0 0 1 11 0"/><path d="M12 7.5v2M5.5 10.5l1.4 1.4M18.5 10.5l-1.4 1.4M3 21h18" /></svg><span>Golden</span></button><button data-t="night" title="Night" aria-label="Night" role="menuitemradio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5a8 8 0 1 0 5 12.8A6.8 6.8 0 0 1 15.5 3.5z"/><path d="M6.5 4.5v2.4M5.3 5.7h2.4"/></svg><span>Night</span></button></div></div>
+ <button id="walkB" aria-pressed="false" title="Walk" aria-label="Walk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M11 21l2-6-2.5-2.5 1-4 3 2.5 3 1M7.5 12l2-4.5 2.5.5M13 15l3 6"/></svg><span>Walk</span></button>
+ <button id="names" aria-pressed="true" class="on" title="Names" aria-label="Names"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg><span>Names</span></button>
+ <button type="button" id="musicB" class="vt on" aria-pressed="true" title="Music on / off" aria-label="Lantern Lounge live music: tap to stop or play"><iframe id="yt" tabindex="-1" title="Lantern Lounge live music" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/live_stream?channel=UCPo_J4109p7jvPK6smb-1Gg&amp;enablejsapi=1&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=0&amp;rel=0&amp;disablekb=1&amp;iv_load_policy=3"></iframe><b class="live">LIVE</b><i class="pz" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></i></button>
+ <a id="ytB" href="https://www.youtube.com/@Lantern-Lounge-FM/live" target="_blank" rel="noopener" title="Open Lantern Lounge live on YouTube" aria-label="Open the live music stream on YouTube"><svg class="yt" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#e23b2e" stroke="none"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff" stroke="none"/></svg><span>YouTube</span></a>
 </div>
-<p class="board" id="hint">Walk: W A S D or arrows, Shift to run, drag to look. Phone: left circle to move, drag to look.</p>
+<p id="tip" aria-hidden="true">1 finger: turn 360° · 2 fingers: move and zoom</p>
+<p class="board" id="hint"><span class="m">Walk: W A S D or arrows, Shift to run, drag to look.</span><span class="t">Left circle: walk · Drag: look around · Fly: back to the sky</span></p>
 
 <section class="board" id="find">
- <form id="ff"><input type="text" id="q" placeholder="Find your house: @name" autocomplete="off" aria-label="Your Instagram name"><button>Find</button><button type="button" id="clear">✕ Clear</button></form>
+ <form id="ff"><input type="search" enterkeyhint="search" autocapitalize="none" spellcheck="false" id="q" placeholder="Find your house: @name" autocomplete="off" aria-label="Your Instagram name"><button>Find</button><button type="button" id="clear">✕ Clear</button></form>
  <p id="msg"></p>
  <div class="try" id="try"></div>
+ <p class="help" id="help"><span class="m">Drag: turn 360° · Right-drag: move · Scroll: zoom · W A S D: fly</span><span class="t">1 finger: turn 360° · 2 fingers: move and zoom</span></p>
 </section>
 
 <section class="board" id="time" aria-label="Watch the village grow">
- <div class="row"><button id="tlPlay" aria-label="Watch the village grow">▶</button><input type="range" id="tl" min="0" max="1" step="1" value="1" aria-label="Village timeline"></div>
+ <div class="row"><button id="tlPlay" aria-label="Watch the village grow"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button><input type="range" id="tl" min="0" max="1" step="1" value="1" aria-label="Village timeline"></div>
  <p id="tlLab"></p>
 </section>
 
@@ -137,7 +199,7 @@ body.live #demo,body.live #music{display:none!important}
  <h2>Village music</h2>
  <p id="track">No tracks yet</p>
  <div class="row">
-  <button id="play" aria-label="Play">▶</button>
+  <button id="play" aria-label="Play"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
   <button id="next" aria-label="Next track">⏭</button>
   <input type="range" id="vol" min="0" max="1" step="0.05" value="0.6" aria-label="Volume">
   <label class="btn">Add music<input type="file" id="add" accept="audio/*" multiple></label>
@@ -410,7 +472,10 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = 
 const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0xc9d6dc, 0.0016);
 const camera = new THREE.PerspectiveCamera(MOBILE ? 58 : 45, innerWidth / innerHeight, 0.3, 5000);
 camera.position.set(riverX(330) + 30, 62, 330);
-const controls = new MapControls(camera, canvas); controls.screenSpacePanning = false; controls.zoomToCursor = true; controls.target.set(0, 4, 0); controls.enableDamping = true; controls.maxPolarAngle = 1.45; controls.minDistance = 8; controls.maxDistance = 700; controls.autoRotate = true; controls.autoRotateSpeed = 0.22;
+const controls = new MapControls(camera, canvas); controls.screenSpacePanning = false; controls.zoomToCursor = true;
+// mouse: left-drag turns 360°, right-drag moves over the map, wheel zooms; touch: one finger turns, two fingers move and zoom
+controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN }; controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+if (MOBILE) { controls.rotateSpeed = 0.55; controls.panSpeed = 1.4; controls.zoomSpeed = 1.2; } controls.target.set(0, 4, 0); controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarAngle = 1.45; controls.minDistance = 8; controls.maxDistance = 700; controls.autoRotate = true; controls.autoRotateSpeed = 0.22;
 const skyU = { top: { value: C('#6f9ccc') }, hor: { value: C('#c9d6dc') }, sunDir: { value: V3(0, 1, 0) }, sunCol: { value: C('#fff') }, glow: { value: 1 }, stars: { value: 0 } };
 const sky = new THREE.Mesh(new THREE.SphereGeometry(2200, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: skyU,
   vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
@@ -697,22 +762,41 @@ if (LIVE_DATA) { const V = window.VALDORIA; document.body.classList.add('live');
   for (const w of ws) { const li = document.createElement('li'); li.textContent = String(w.text || '') + ' '; const sp = document.createElement('span'); sp.textContent = (w.likes | 0) + ' ♥'; li.appendChild(sp); ol.appendChild(li); }
   if (!homes.some(h => h.type === 'house')) document.getElementById('try').style.display = 'none'; }
 
+// ================================================================ menus: weather and time open as small panels; phone tip
+const ICON_PLAY = '<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>', ICON_PAUSE = '<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';
+const DDS = [...document.querySelectorAll('.dd')]; const closeDD = () => DDS.forEach(d => { d.classList.remove('open'); d.querySelector('.ddb').setAttribute('aria-expanded', 'false'); });
+for (const d of DDS) { const b = d.querySelector('.ddb'); b.onclick = e => { e.stopPropagation(); const was = d.classList.contains('open'); closeDD(); if (!was) { d.classList.add('open'); b.setAttribute('aria-expanded', 'true'); document.getElementById('tip').classList.add('gone'); } };
+  d.querySelectorAll('.pop button').forEach(o => o.addEventListener('click', () => { b.querySelector('.ic').innerHTML = o.querySelector('svg').outerHTML; b.querySelector('span').textContent = o.querySelector('span').textContent; closeDD(); })); }
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.dd')) closeDD(); }); document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDD(); });
+{ const tip = document.getElementById('tip'); const hide = () => tip.classList.add('gone'); setTimeout(hide, 9000); canvas.addEventListener('pointerdown', () => setTimeout(hide, 1500), { once: true }); }
+
+// ================================================================ village radio: Lantern Lounge live (YouTube player stays visible, as YouTube requires)
+{ const mb = document.getElementById('musicB'); let ytp = null, ready = false, on = true, sound = false, want = false;
+  const startSound = () => { if (!on) return; if (!ready) { want = true; return; } try { ytp.unMute(); ytp.setVolume(70); ytp.playVideo(); sound = true; } catch (e) {} };
+  window.onYouTubeIframeAPIReady = () => { ytp = new YT.Player('yt', { events: { onReady: () => { ready = true; try { ytp.mute(); ytp.playVideo(); } catch (e) {} if (want) startSound(); } } }); };
+  const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+  // browsers only allow sound after the visitor touches the page: the music starts with the first touch, click or key
+  const first = e => { if (sound || (e.target && e.target.closest && e.target.closest('#musicB'))) return; startSound(); };
+  for (const ev of ['pointerdown', 'keydown']) document.addEventListener(ev, first, { capture: true });
+  mb.onclick = () => { on = !on; mb.classList.toggle('on', on); mb.setAttribute('aria-pressed', on);
+    if (!ready) return; try { if (on) { ytp.unMute(); ytp.playVideo(); sound = true; } else ytp.pauseVideo(); } catch (e) {} }; }
+
 // ================================================================ timeline: replay the village from house 1
 const tl = document.getElementById('tl'), tlLab = document.getElementById('tlLab'), tlPlay = document.getElementById('tlPlay'); tl.min = 0; tl.max = MAXSTEP; tl.value = MAXSTEP; let tlRun = false, tlAcc = 0;
 function setStep(n) { STEP = Math.max(0, Math.min(MAXSTEP, n | 0)); for (const c of LIVE) { let e = null; for (const r of c.log) { if (r[0] > STEP) break; e = r; } for (const k in c.mN) c.mN[k].geometry.setDrawRange(0, e ? e[1][k] : 0); for (const k in c.mF) c.mF[k].geometry.setDrawRange(0, e ? e[2][k] : 0); } if (smokePts) smokePts.geometry.setDrawRange(0, smokeAt[STEP] || 0);
   const ev = homes[STEP - 1], houses = homes.slice(0, STEP).filter(h => h.type === 'house').length; document.getElementById('n').textContent = houses; document.getElementById('dayN').textContent = ev ? ev.day : 0;
   const crowd = Math.min(people.length, Math.floor(houses * 0.3)); for (const m of people.mesh) m.count = crowd; founder.visible = true;
   tlLab.textContent = !ev ? 'Day 0 · only the founder at the temple · house 1 waits for the first follower' : ev.type === 'build' ? `Day ${ev.day} · ${KINDS[ev.kind].name} built (wish by @${ev.by})` : `Day ${ev.day} · house ${ev.n} for @${ev.name}`; tl.value = STEP; if (chosen && chosen.step > STEP) clearFocus(); }
-tl.oninput = () => { if (!chosen) msg.textContent = ''; tlRun = false; tlPlay.textContent = '▶'; setStep(+tl.value); };
-tlPlay.onclick = () => { if (tlRun) { tlRun = false; tlPlay.textContent = '▶'; return; } if (STEP >= MAXSTEP) setStep(0); tlRun = true; tlPlay.textContent = '❚❚'; };
-function tlTick(dt) { if (!tlRun) return; tlAcc += dt * (STEP < 12 ? 2 : 12); while (tlAcc >= 1) { tlAcc -= 1; if (STEP >= MAXSTEP) { tlRun = false; tlPlay.textContent = '▶'; break; } setStep(STEP + 1); } }
+tl.oninput = () => { if (!chosen) msg.textContent = ''; tlRun = false; tlPlay.innerHTML = ICON_PLAY; setStep(+tl.value); };
+tlPlay.onclick = () => { if (tlRun) { tlRun = false; tlPlay.innerHTML = ICON_PLAY; return; } if (STEP >= MAXSTEP) setStep(0); tlRun = true; tlPlay.innerHTML = ICON_PAUSE; };
+function tlTick(dt) { if (!tlRun) return; tlAcc += dt * (STEP < 12 ? 2 : 12); while (tlAcc >= 1) { tlAcc -= 1; if (STEP >= MAXSTEP) { tlRun = false; tlPlay.innerHTML = ICON_PLAY; break; } setStep(STEP + 1); } }
 
 // ================================================================ music: only the owner's tracks
 const audio = new Audio(); audio.volume = 0.6; const tracks = []; let ti = 0; const trackEl = document.getElementById('track'), playB = document.getElementById('play');
 function loadTrack(i) { if (!tracks.length) return; ti = (i + tracks.length) % tracks.length; audio.src = tracks[ti].url; trackEl.textContent = tracks[ti].name; }
 audio.addEventListener('ended', () => { loadTrack(ti + 1); audio.play().catch(() => {}); });
-playB.onclick = () => { if (!tracks.length) { trackEl.textContent = 'Add your tracks first'; return; } if (audio.paused) audio.play().then(() => { playB.textContent = '❚❚'; }).catch(() => {}); else { audio.pause(); playB.textContent = '▶'; } };
-document.getElementById('next').onclick = () => { if (!tracks.length) return; loadTrack(ti + 1); audio.play().then(() => { playB.textContent = '❚❚'; }).catch(() => {}); };
+playB.onclick = () => { if (!tracks.length) { trackEl.textContent = 'Add your tracks first'; return; } if (audio.paused) audio.play().then(() => { playB.innerHTML = ICON_PAUSE; }).catch(() => {}); else { audio.pause(); playB.innerHTML = ICON_PLAY; } };
+document.getElementById('next').onclick = () => { if (!tracks.length) return; loadTrack(ti + 1); audio.play().then(() => { playB.innerHTML = ICON_PAUSE; }).catch(() => {}); };
 document.getElementById('vol').oninput = e => { audio.volume = +e.target.value; };
 document.getElementById('add').onchange = e => { for (const f of e.target.files) tracks.push({ name: f.name.replace(/\.[^.]+$/, ''), url: URL.createObjectURL(f) }); if (tracks.length && !audio.src) loadTrack(0); trackEl.textContent = tracks[ti] ? tracks[ti].name : 'No tracks yet'; };
 
