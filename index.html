@@ -71,7 +71,7 @@ input[type=range]{flex:1;accent-color:var(--jade);min-height:32px}
 #knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(239,233,220,.55)}
 body.walking #stick{display:block}body.walking #hint{display:block}
 @media(pointer:fine){body.walking #stick{display:none}}
-@media(max-width:1240px) and (min-width:761px){#bar{top:188px;left:16px;transform:none}#wish{display:none}#time{left:16px;transform:none}}
+@media(max-width:1240px) and (min-width:761px){#bar{top:auto;bottom:16px}#wish{display:none}.pop{top:auto;bottom:calc(100% + 10px)}#hint{top:auto;bottom:100px}#tip{bottom:100px}}
 @media(max-width:760px){
  h1{font-size:22px}.sub{display:none}#title{left:8px;top:8px;padding:10px 12px;max-width:none;right:8px}
  .count{margin-top:4px}
@@ -80,8 +80,8 @@ body.walking #stick{display:block}body.walking #hint{display:block}
  #music h2,#music .note,#track{display:none}#music .row{flex-wrap:nowrap}
  #demo{bottom:auto;top:64px;left:16px;transform:none;font-size:11px}
  .try{display:none}
- body.walking #find,body.walking #music,body.walking #time{display:none}
- #hint{top:70px;white-space:normal;width:calc(100vw - 16px);text-align:center}
+ body.walking #music,body.walking #time{display:none}
+ #hint{top:calc(118px + env(safe-area-inset-top));white-space:normal;width:calc(100vw - 16px);text-align:center;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){#veil{transition:none}}
 body.reel > *:not(#c):not(script){display:none!important}
@@ -122,7 +122,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
  .pop{top:auto;bottom:calc(100% + 12px);left:0;transform:none;grid-template-columns:repeat(3,72px)}
  #tmDD .pop{grid-template-columns:repeat(2,80px)}
  #stick{bottom:150px}
- #tip{display:block;position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;padding:7px 14px;border-radius:20px;background:rgba(31,26,22,.85);border:1px solid var(--line);font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .8s}
+ #tip{display:block;position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;padding:7px 14px;border-radius:20px;background:rgba(31,26,22,.85);border:1px solid var(--line);font-size:13px;white-space:normal;text-align:center;width:max-content;max-width:calc(100vw - 32px);pointer-events:none;transition:opacity .8s}
  #tip.gone{opacity:0}
  body.walking #tip{display:none}
 }
@@ -138,7 +138,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
  #bar{gap:4px;padding:5px}
  #bar>button,#bar .ddb,#bar>a{min-height:54px;font-size:11px;padding:3px 2px;min-width:0;flex:1}
  #bar .car{right:3px;top:5px}
- #tip{bottom:auto!important;top:calc(116px + env(safe-area-inset-top))}
+ #tip{bottom:calc(86px + env(safe-area-inset-bottom))!important;top:auto}
 }
 
 /* the live video is itself the music button */
@@ -149,6 +149,8 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 #bar>button.vt .pz svg{width:22px;height:22px;fill:#fff;stroke:none}
 #bar>button.vt:not(.on) .pz{display:flex}#bar>button.vt:not(.on){border-color:var(--line)}
 @media(max-width:760px){#bar>button.vt{min-width:0;flex:1.25}}
+html,body{overscroll-behavior:none}body{touch-action:manipulation}
+.lab.plc{background:rgba(31,26,22,.55);color:#e8dcc0;font-style:italic;pointer-events:none;border-color:rgba(239,233,220,.1)}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -170,14 +172,14 @@ input[type=search]::-webkit-search-cancel-button{display:none}
  <button type="button" id="musicB" class="vt on" aria-pressed="true" title="Music on / off" aria-label="Lantern Lounge live music: tap to stop or play"><iframe id="yt" tabindex="-1" title="Lantern Lounge live music" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/_hv4TMG7vZo?enablejsapi=1&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=0&amp;rel=0&amp;disablekb=1&amp;iv_load_policy=3"></iframe><b class="live">LIVE</b><i class="pz" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></i></button>
  <a id="ytB" href="https://www.youtube.com/@Lantern-Lounge-FM/streams" target="_blank" rel="noopener" title="Open Lantern Lounge live on YouTube" aria-label="Open the live music stream on YouTube"><svg class="yt" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#e23b2e" stroke="none"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff" stroke="none"/></svg><span>YouTube</span></a>
 </div>
-<p id="tip" aria-hidden="true">1 finger: turn 360° · 2 fingers: move and zoom</p>
+<p id="tip" aria-hidden="true">1 finger: move · 2 fingers: zoom &amp; twist to turn · double tap: go there</p>
 <p class="board" id="hint"><span class="m">Walk: W A S D or arrows, Shift to run, drag to look.</span><span class="t">Left circle: walk · Drag: look around · Fly: back to the sky</span></p>
 
 <section class="board" id="find">
  <form id="ff"><input type="search" enterkeyhint="search" autocapitalize="none" spellcheck="false" id="q" placeholder="Find your house: @name" autocomplete="off" aria-label="Your Instagram name"><button>Find</button><button type="button" id="clear">✕ Clear</button></form>
  <p id="msg"></p>
  <div class="try" id="try"></div>
- <p class="help" id="help"><span class="m">Drag: turn 360° · Right-drag: move · Scroll: zoom · W A S D: fly</span><span class="t">1 finger: turn 360° · 2 fingers: move and zoom</span></p>
+ <p class="help" id="help"><span class="m">Drag: turn 360° · Right-drag: move · Scroll: zoom · Double-click: go there · W A S D: fly</span><span class="t">1 finger: move · 2 fingers: zoom, twist to turn · double tap: go there</span></p>
 </section>
 
 <section class="board" id="time" aria-label="Watch the village grow">
@@ -690,7 +692,7 @@ const founder = new THREE.Group(); { const robe = new THREE.MeshStandardMaterial
 const pd = new THREE.Object3D();
 function walkers(t) { people.forEach((p, i) => { const pts = p.rd.pts, len = pts.length - 1; const s = ((p.s * len + p.v * t * 0.15) % len + len) % len; const k = Math.floor(s), f = s - k, a = pts[k], b = pts[Math.min(k + 1, len)];
   const tx = b.x - a.x, tz = b.y - a.y, L = Math.hypot(tx, tz) || 1, X = lerp(a.x, b.x, f) - tz / L * p.off, Z = lerp(a.y, b.y, f) + tx / L * p.off;
-  pd.position.set(X, height(X, Z), Z); pd.rotation.set(0, Math.atan2(tx * Math.sign(p.v), tz * Math.sign(p.v)), 0); pd.updateMatrix(); for (const m of people.mesh) m.setMatrixAt(i, pd.matrix); });
+  p.X = X; p.Z = Z; pd.position.set(X, height(X, Z), Z); pd.rotation.set(0, Math.atan2(tx * Math.sign(p.v), tz * Math.sign(p.v)), 0); pd.updateMatrix(); for (const m of people.mesh) m.setMatrixAt(i, pd.matrix); });
   for (const m of people.mesh) m.instanceMatrix.needsUpdate = true; }
 
 // ================================================================ focus beam
@@ -700,26 +702,35 @@ beam.visible = false; scene.add(beam);
 
 // ================================================================ walking: ground, bridges, river and house collisions
 function onBridge(x, z) { for (const b of bridges) { if (Math.abs(z - b.z) < b.wd / 2 - 0.3 && Math.abs(x - b.cx) < b.span / 2) return b; } return null; }
+// lowest height the flying camera may go at (x, z): above any roof it is over, so it never ends up inside a building
+function roofFloor(x, z) { let y = -1e9;
+  for (let i = 0; i < solids.length; i++) { const s = solids[i]; if (s.step > STEP) continue; const dx = x - s.x, dz = z - s.z; if (dx * dx + dz * dz > 120) continue;
+    const c = Math.cos(s.rot), sn = Math.sin(s.rot), lx = dx * c - dz * sn, lz = dx * sn + dz * c; if (Math.abs(lx) < s.hw + 2.5 && Math.abs(lz) < s.hd + 2.5) y = Math.max(y, homes[i].top + 1.5); }
+  if (Math.abs(x - (TEMPLE.x + 2)) < 9 && Math.abs(z - TEMPLE.z) < 11) y = Math.max(y, TEMPLE_H + 16);
+  if (Math.abs(x - (TEMPLE.x + 6)) < 7 && Math.abs(z - (TEMPLE.z + 13)) < 7) y = Math.max(y, TEMPLE_H + 34);
+  return y; }
 function walkY(x, z) { const b = onBridge(x, z); if (b) return b.deck((x - (b.cx - b.span / 2)) / b.span) + 0.05; if (Math.abs(z - TR.z) < 2.6 && x > TR.xs - 0.2 && x < TR.x1 + 0.5) return trProf(x) + 0.16; return height(x, z) + 0.06; }
 function blocked(x, z) { if (!onBridge(x, z) && Math.abs(x - riverX(z)) < BANK + 0.6) return true;
   for (const s of solids) { if (s.step > STEP) continue; const dx = x - s.x, dz = z - s.z; if (dx * dx + dz * dz > 60) continue; const c = Math.cos(s.rot), sn = Math.sin(s.rot); const lx = c * dx - sn * dz, lz = sn * dx + c * dz; if (Math.abs(lx) < s.hw && Math.abs(lz) < s.hd) return true; }
   if (Math.hypot(x - SQUARE.x, z - SQUARE.z) < 3.6) return true;
   if (x > TR.xs && x < TR.x1 && Math.abs(Math.abs(z - TR.z) - 2.8) < 0.5) return true;
+  const crowd = people.mesh ? people.mesh[0].count : 0; for (let i = 0; i < crowd; i++) { const q = people[i]; if (q.X !== undefined && (x - q.X) ** 2 + (z - q.Z) ** 2 < 0.55) return true; }
+  if (Math.hypot(x - founder.position.x, z - founder.position.z) < 0.6) return true;
   if (Math.abs(x - (TEMPLE.x + 2)) < 5.2 && Math.abs(z - TEMPLE.z) < 8.2) return true; if (Math.abs(x - (TEMPLE.x + 6)) < 3.8 && Math.abs(z - (TEMPLE.z + 13)) < 3.8) return true; return false; }
 const walk = { on: false, x: 0, z: 0, yaw: 0, pitch: -0.05, keys: new Set(), stick: [0, 0] };
 function startWalk(x, z, yaw) { walk.on = true; walk.x = x; walk.z = z; walk.yaw = yaw; walk.pitch = -0.05; controls.enabled = false; controls.autoRotate = false; clearFocus(); document.body.classList.add('walking');
   const b = document.getElementById('walkB'); b.querySelector('span').textContent = 'Fly'; b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); }
 function stopWalk() { walk.on = false; controls.enabled = true; document.body.classList.remove('walking'); const b = document.getElementById('walkB'); b.querySelector('span').textContent = 'Walk'; b.classList.remove('on'); b.setAttribute('aria-pressed', 'false');
   const f = V3(-Math.sin(walk.yaw), 0, -Math.cos(walk.yaw)); controls.target.set(walk.x + f.x * 20, walkY(walk.x, walk.z) + 2, walk.z + f.z * 20); camera.position.set(walk.x - f.x * 25, walkY(walk.x, walk.z) + 22, walk.z - f.z * 25); }
-document.getElementById('walkB').onclick = () => { if (walk.on) { stopWalk(); return; } const sx = riverX(-12) - 19, sz = -12; startWalk(sx, sz, Math.PI); };
+document.getElementById('walkB').onclick = () => { if (walk.on) { stopWalk(); return; } const sz = 34, sx = riverX(sz) - 19; startWalk(sx, sz, Math.atan2(-(SQUARE.x - sx), -(SQUARE.z - sz))); };
 addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; walk.keys.add(e.code); if (e.code.startsWith('Arrow')) e.preventDefault(); });
 addEventListener('keyup', e => walk.keys.delete(e.code));
-let drag = null; canvas.addEventListener('pointerdown', e => { controls.autoRotate = false; if (walk.on) { drag = [e.clientX, e.clientY, e.pointerId]; canvas.setPointerCapture(e.pointerId); } });
+let drag = null; canvas.addEventListener('pointerdown', e => { controls.autoRotate = false; if (walk.on) { drag = [e.clientX, e.clientY, e.pointerId]; try { canvas.setPointerCapture(e.pointerId); } catch (err) {} } });
 canvas.addEventListener('pointermove', e => { if (walk.on && drag && drag[2] === e.pointerId) { walk.yaw -= (e.clientX - drag[0]) * 0.0045; walk.pitch = Math.max(-1.2, Math.min(1.0, walk.pitch - (e.clientY - drag[1]) * 0.0045)); drag[0] = e.clientX; drag[1] = e.clientY; } });
-canvas.addEventListener('pointerup', () => { drag = null; });
+canvas.addEventListener('pointerup', () => { drag = null; }); canvas.addEventListener('pointercancel', () => { drag = null; });
 { const st = document.getElementById('stick'), kn = document.getElementById('knob'); let id = null;
   const mv = e => { const r = st.getBoundingClientRect(); let dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); const L = Math.hypot(dx, dy), M = 45; if (L > M) { dx *= M / L; dy *= M / L; } kn.style.transform = `translate(${dx}px,${dy}px)`; walk.stick = [dx / M, dy / M]; };
-  st.addEventListener('pointerdown', e => { id = e.pointerId; st.setPointerCapture(id); mv(e); }); st.addEventListener('pointermove', e => { if (e.pointerId === id) mv(e); });
+  st.addEventListener('pointerdown', e => { id = e.pointerId; try { st.setPointerCapture(id); } catch (err) {} mv(e); }); st.addEventListener('pointermove', e => { if (e.pointerId === id) mv(e); });
   const up = () => { id = null; kn.style.transform = ''; walk.stick = [0, 0]; }; st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up); }
 function walkStep(dt) { const k = walk.keys; let f = (k.has('KeyW') || k.has('ArrowUp') ? 1 : 0) - (k.has('KeyS') || k.has('ArrowDown') ? 1 : 0) - walk.stick[1], s = (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0) - (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0) + walk.stick[0];
   const sp = (k.has('ShiftLeft') || k.has('ShiftRight') ? 7 : 3) * dt; const fx = -Math.sin(walk.yaw), fz = -Math.cos(walk.yaw), rx = Math.cos(walk.yaw), rz = -Math.sin(walk.yaw);
@@ -729,15 +740,18 @@ function walkStep(dt) { const k = walk.keys; let f = (k.has('KeyW') || k.has('Ar
 
 // ================================================================ labels, search, focus with Clear
 const labels = document.getElementById('labels'), pool = []; let showNames = true, chosen = null; const pv = V3(0, 0, 0);
-function screenOf(h, dy = 0) { pv.set(h.x, h.top + dy, h.z).project(camera); return pv.z < 1 && Math.abs(pv.x) < 1.2 && Math.abs(pv.y) < 1.2 ? [(pv.x + 1) / 2 * innerWidth, (1 - pv.y) / 2 * innerHeight] : null; }
-function drawLabels() { let used = 0; const range = walk.on ? 45 : 150;
+function screenOf(h, dy = 0, m = 1.2) { pv.set(h.x, h.top + dy, h.z).project(camera); return pv.z < 1 && Math.abs(pv.x) < m && Math.abs(pv.y) < m ? [(pv.x + 1) / 2 * innerWidth, (1 - pv.y) / 2 * innerHeight] : null; }
+function drawLabels() { let used = 0; const taken = []; for (const id of ['title', 'find', 'bar', 'wish']) { const e = document.getElementById(id); const r = e && e.getBoundingClientRect(); if (r && r.width) taken.push([r.left - 4, r.top - 4, r.right + 4, r.bottom + 4]); } const free = (x, y, txt) => { const w = txt.length * 6.6 + 18, r = [x - w / 2, y - 24, x + w / 2, y]; if (r[0] < 4 || r[2] > innerWidth - 4 || r[1] < 4) return false; for (const q of taken) if (r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]) return false; taken.push(r); return true; }; const range = walk.on ? 45 : 150;
   const list = chosen ? [chosen] : showNames ? homes.filter(h => h.step <= STEP).map(h => [h, Math.hypot(h.x - camera.position.x, h.z - camera.position.z)]).filter(([h, d]) => d < range).sort((a, b) => a[1] - b[1]).slice(0, MOBILE ? 14 : 34).map(([h]) => h) : [];
-  for (const h of list) { const s = screenOf(h, h === chosen ? 3 : 0.4); if (!s) continue; let el = pool[used]; if (!el) { el = document.createElement('div'); pool.push(el); labels.appendChild(el); }
+  for (const h of list) { const s = screenOf(h, h === chosen ? 3 : 0.4); if (!s) continue; if (h !== chosen && !free(s[0], s[1], h.type === 'build' ? KINDS[h.kind].name : '@' + h.name)) continue; let el = pool[used]; if (!el) { el = document.createElement('div'); pool.push(el); labels.appendChild(el); }
     el._h = h; el.className = h === chosen ? 'lab hi' : h.type === 'build' ? 'lab bld' : 'lab'; if (h === chosen) { el.textContent = ''; const b = document.createElement('div'); const sm = document.createElement('small'); if (h.type === 'temple') { b.textContent = "The Founder's Temple"; sm.textContent = 'Belongs to the founder of Valdoria'; } else if (h.type === 'build') { b.textContent = KINDS[h.kind].name; sm.textContent = `Wished by @${h.by} · ${h.likes} ♥ · built on day ${h.day}`; } else { b.textContent = 'Here lives @' + h.name; sm.textContent = `House ${h.n} · moved in on day ${h.day}`; } el.append(b, sm); } else el.textContent = h.type === 'build' ? KINDS[h.kind].name : '@' + h.name;
     el.style.left = s[0] + 'px'; el.style.top = s[1] + 'px'; el.style.display = ''; used++; }
-  if (!chosen) { const s = screenOf(TEMPLE_SPOT, 0); if (s) { let el = pool[used]; if (!el) { el = document.createElement('div'); pool.push(el); labels.appendChild(el); } el._h = TEMPLE_SPOT; el.className = 'lab tmp'; el.textContent = "The Founder's Temple"; el.style.left = s[0] + 'px'; el.style.top = s[1] + 'px'; el.style.display = ''; used++; } }
+  if (!chosen && showNames) { const s = screenOf(TEMPLE_SPOT, 0); if (s && free(s[0], s[1], "The Founder's Temple")) { let el = pool[used]; if (!el) { el = document.createElement('div'); pool.push(el); labels.appendChild(el); } el._h = TEMPLE_SPOT; el.className = 'lab tmp'; el.textContent = "The Founder's Temple"; el.style.left = s[0] + 'px'; el.style.top = s[1] + 'px'; el.style.display = ''; used++; } }
+  if (!chosen && showNames) for (const pl of PLACES) { const d = Math.hypot(pl.x - camera.position.x, pl.z - camera.position.z); if (d > range * 1.6) continue; const s = screenOf(pl, 0); if (!s || !free(s[0], s[1], pl.name)) continue; let el = pool[used]; if (!el) { el = document.createElement('div'); pool.push(el); labels.appendChild(el); } el._h = null; el.className = 'lab plc'; el.textContent = pl.name; el.style.left = s[0] + 'px'; el.style.top = s[1] + 'px'; el.style.display = ''; used++; }
   for (let i = used; i < pool.length; i++) pool[i].style.display = 'none'; }
 const TEMPLE_SPOT = { type: 'temple', x: TEMPLE.x, y: TEMPLE_H, z: TEMPLE.z, rot: -Math.PI / 2, top: TEMPLE_H + 26, step: 0 };
+const PLACES = [{ name: 'Old Tree Square', x: SQUARE.x, z: SQUARE.z, top: height(SQUARE.x, SQUARE.z) + 4 }, { name: "Founder's Stairway", x: TR.xs - 1.6, z: TR.z, top: TR.hs + 7 },
+  ...bridges.map(b => ({ name: b.z < -60 ? 'Upper Bridge' : b.z > 60 ? 'Lower Bridge' : 'Middle Bridge', x: b.cx, z: b.z, top: b.deck(0.5) + 3 }))];
 let fly = null; const clearB = document.getElementById('clear'), msg = document.getElementById('msg');
 function focusOn(h) { if (walk.on) stopWalk(); chosen = h; const dir = V3(Math.sin(h.rot), 0, Math.cos(h.rot)); const dist = (MOBILE ? 34 : 24) * (h.type === 'temple' ? 2.4 : 1);
   const endT = V3(h.x, h.y + 3, h.z), endP = V3(h.x, h.y, h.z).addScaledVector(dir, dist).add(V3(dir.z * 7, MOBILE ? 18 : 12, -dir.x * 7));
@@ -746,8 +760,9 @@ function focusOn(h) { if (walk.on) stopWalk(); chosen = h; const dir = V3(Math.s
 function clearFocus() { chosen = null; beam.visible = false; fly = null; controls.autoRotate = false; controls.autoRotateSpeed = 0.22; clearB.classList.remove('show'); msg.textContent = ''; }
 document.getElementById('labels').addEventListener('click', e => { const el = e.target.closest('.lab'); if (el && el._h && el._h !== chosen) focusOn(el._h); });
 clearB.onclick = () => { clearFocus(); document.getElementById('q').value = ''; };
-function find(q) { q = q.trim().replace(/^@/, '').toLowerCase(); if (!q) return; const hs = homes.filter(x => x.type === 'house'); const h0 = hs.find(x => x.name === q) || hs.find(x => x.name.startsWith(q)) || hs.find(x => x.name.includes(q));
+function find(q) { q = q.trim().replace(/^@/, '').toLowerCase(); if (!q) { msg.textContent = 'Type an Instagram name, like @name.'; return; } const hs = homes.filter(x => x.type === 'house'); const h0 = hs.find(x => x.name === q) || hs.find(x => x.name.startsWith(q)) || hs.find(x => x.name.includes(q));
   if (h0 && h0.step > STEP) { clearFocus(); msg.textContent = `@${h0.name} moves in later (house ${h0.n}). Move the timeline forward.`; return; } const h = h0;
+  if (h && walk.on) stopWalk();
   if (h) focusOn(h); else { clearFocus(); msg.textContent = homes.some(x => x.type === 'house') ? `@${q} isn't here yet. New followers move in at the next count.` : `No houses yet. Follow @valdoria.village and house 1 can be yours.`; } }
 document.getElementById('ff').addEventListener('submit', e => { e.preventDefault(); find(document.getElementById('q').value); });
 const tr = document.getElementById('try'); (() => { const hs = homes.filter(h => h.type === 'house'); return LIVE_DATA ? hs.slice(-3).reverse() : [hs[0], hs[57], hs[211]]; })().filter(Boolean).forEach(h => { const b = document.createElement('button'); b.type = 'button'; b.textContent = '@' + h.name; b.onclick = () => { document.getElementById('q').value = h.name; find(h.name); }; tr.appendChild(b); });
@@ -762,23 +777,48 @@ if (LIVE_DATA) { const V = window.VALDORIA; document.body.classList.add('live');
   for (const w of ws) { const li = document.createElement('li'); li.textContent = String(w.text || '') + ' '; const sp = document.createElement('span'); sp.textContent = (w.likes | 0) + ' ♥'; li.appendChild(sp); ol.appendChild(li); }
   if (!homes.some(h => h.type === 'house')) document.getElementById('try').style.display = 'none'; }
 
+// ================================================================ touch: 1 finger moves the map · 2 fingers: pinch = zoom, twist = turn, slide up/down = tilt · double tap = fly there
+window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') controls.enabled = false; else if (!walk.on) controls.enabled = true; }, { capture: true });
+function groundAt(cx, cy) { const v = V3((cx / innerWidth) * 2 - 1, -(cy / innerHeight) * 2 + 1, 0.5).unproject(camera).sub(camera.position).normalize(); const p = camera.position.clone();
+  for (let d = 0; d < 1600; d += 1.5) { p.addScaledVector(v, 1.5); if (p.y <= height(p.x, p.z)) return p; } return null; }
+function flyToPoint(cx, cy) { const g = groundAt(cx, cy); if (!g) return; if (chosen) clearFocus(); const off = camera.position.clone().sub(controls.target); off.setLength(Math.max(28, Math.min(off.length() * 0.6, 160)));
+  const q1 = V3(g.x, Math.max(0, g.y), g.z); fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: q1.clone().add(off), q1, dur: 900 }; controls.autoRotate = false; }
+{ const TP = new Map(); let prev = null, tap = null, last = null;
+  const state = () => { const a = [...TP.values()]; if (a.length === 1) return { n: 1, x: a[0].x, y: a[0].y }; if (a.length >= 2) { const [p, q] = a; return { n: 2, x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, d: Math.hypot(p.x - q.x, p.y - q.y), a: Math.atan2(q.y - p.y, q.x - p.x) }; } return null; };
+  canvas.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch' || walk.on) return; TP.set(e.pointerId, { x: e.clientX, y: e.clientY }); prev = state(); controls.autoRotate = false; fly = chosen ? fly : null;
+    tap = TP.size === 1 ? { x: e.clientX, y: e.clientY, t: e.timeStamp } : null; });
+  canvas.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' || walk.on || !TP.has(e.pointerId)) return; const pt = TP.get(e.pointerId); pt.x = e.clientX; pt.y = e.clientY;
+    const s = state(); if (!s || !prev || s.n !== prev.n) { prev = s; return; } if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 10) tap = null;
+    const off = camera.position.clone().sub(controls.target), dist = off.length();
+    if (s.n === 1) { if (tap) { prev = s; return; } if (chosen) clearFocus(); const fw = controls.target.clone().sub(camera.position); fw.y = 0; fw.normalize(); const rt = V3(-fw.z, 0, fw.x);
+      const k = dist * 2 * Math.tan(camera.fov * Math.PI / 360) / innerHeight * 1.15; const mv = rt.multiplyScalar(-(s.x - prev.x) * k).add(fw.multiplyScalar((s.y - prev.y) * k * 1.6)); camera.position.add(mv); controls.target.add(mv); }
+    else { const nd = Math.max(controls.minDistance, Math.min(controls.maxDistance, dist * prev.d / Math.max(12, s.d))); off.setLength(nd);
+      let da = s.a - prev.a; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI; off.applyAxisAngle(V3(0, 1, 0), da);
+      const sph = new THREE.Spherical().setFromVector3(off); sph.phi = Math.max(0.15, Math.min(controls.maxPolarAngle, sph.phi - (s.y - prev.y) * 0.006)); off.setFromSpherical(sph); camera.position.copy(controls.target).add(off); }
+    prev = s; });
+  const end = e => { if (e.pointerType !== 'touch') return; TP.delete(e.pointerId); prev = state(); };
+  canvas.addEventListener('pointerup', e => { if (e.pointerType === 'touch' && !walk.on && tap && e.timeStamp - tap.t < 300) { const now = e.timeStamp;
+      if (last && now - last.t < 350 && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 40) { flyToPoint(e.clientX, e.clientY); last = null; } else last = { t: now, x: e.clientX, y: e.clientY }; }
+    end(e); });
+  canvas.addEventListener('pointercancel', end); canvas.addEventListener('dblclick', e => { if (!walk.on) flyToPoint(e.clientX, e.clientY); }); }
+
 // ================================================================ menus: weather and time open as small panels; phone tip
 const ICON_PLAY = '<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>', ICON_PAUSE = '<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';
 const DDS = [...document.querySelectorAll('.dd')]; const closeDD = () => DDS.forEach(d => { d.classList.remove('open'); d.querySelector('.ddb').setAttribute('aria-expanded', 'false'); });
 for (const d of DDS) { const b = d.querySelector('.ddb'); b.onclick = e => { e.stopPropagation(); const was = d.classList.contains('open'); closeDD(); if (!was) { d.classList.add('open'); b.setAttribute('aria-expanded', 'true'); document.getElementById('tip').classList.add('gone'); } };
   d.querySelectorAll('.pop button').forEach(o => o.addEventListener('click', () => { b.querySelector('.ic').innerHTML = o.querySelector('svg').outerHTML; b.querySelector('span').textContent = o.querySelector('span').textContent; closeDD(); })); }
-document.addEventListener('pointerdown', e => { if (!e.target.closest('.dd')) closeDD(); }); document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDD(); });
+document.addEventListener('pointerdown', e => { const t = e.target; if (!(t instanceof Element) || !t.closest('.dd')) closeDD(); }); document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDD(); });
 { const tip = document.getElementById('tip'); const hide = () => tip.classList.add('gone'); setTimeout(hide, 9000); canvas.addEventListener('pointerdown', () => setTimeout(hide, 1500), { once: true }); }
 
 // ================================================================ village radio: Lantern Lounge live (YouTube player stays visible, as YouTube requires)
 { const mb = document.getElementById('musicB'); let ytp = null, ready = false, on = true, sound = false, want = false;
   const startSound = () => { if (!on) return; if (!ready) { want = true; return; } try { ytp.unMute(); ytp.setVolume(70); ytp.playVideo(); sound = true; } catch (e) {} };
-  window.onYouTubeIframeAPIReady = () => { ytp = new YT.Player('yt', { events: { onReady: () => { ready = true; try { ytp.mute(); ytp.playVideo(); } catch (e) {} if (want) startSound(); } } }); };
+  window.onYouTubeIframeAPIReady = () => { ytp = new YT.Player('yt', { events: { onStateChange: ev => { if (on && sound && ev.data === 2) sound = false; }, onReady: () => { ready = true; try { ytp.mute(); ytp.playVideo(); } catch (e) {} if (want) startSound(); } } }); };
   const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
   // browsers only allow sound after the visitor touches the page: the music starts with the first touch, click or key
-  const first = e => { if (sound || (e.target && e.target.closest && e.target.closest('#musicB'))) return; startSound(); };
-  for (const ev of ['pointerdown', 'keydown']) document.addEventListener(ev, first, { capture: true });
-  mb.onclick = () => { on = !on; mb.classList.toggle('on', on); mb.setAttribute('aria-pressed', on);
+  const first = e => { if (sound || (e.target instanceof Element && e.target.closest('#musicB'))) return; startSound(); };
+  for (const ev of ['pointerup', 'touchend', 'click', 'keydown']) document.addEventListener(ev, first, { capture: true });
+  mb.onclick = () => { if (on && !sound && ready) { startSound(); return; } on = !on; mb.classList.toggle('on', on); mb.setAttribute('aria-pressed', on);
     if (!ready) return; try { if (on) { ytp.unMute(); ytp.playVideo(); sound = true; } else ytp.pauseVideo(); } catch (e) {} }; }
 
 // ================================================================ timeline: replay the village from house 1
@@ -809,7 +849,7 @@ window.__timeBlend = k => setTime(k, false); window.__beamAt = (x, y, z, k = 1) 
 window.__weather = k => { setWeather(k, true); refreshEnv(); };
 window.__time = k => { setTime(k, true); refreshEnv(); };
 window.__walk = (x, z, yaw) => startWalk(x, z, yaw);
-window.__api = { riverX, height, homes, TEMPLE, SQUARE }; window.__step = n => setStep(n); window.__geo = () => JSON.stringify(LIVE.map(c => [c.log.length, c.isNear]));
+window.__api = { riverX, height, homes, TEMPLE, SQUARE }; window.__step = n => setStep(n); window.__flyToPoint = (x, y) => flyToPoint(x, y); window.__ground = (x, y) => { const g = groundAt(x, y); return g && g.toArray().map(v => Math.round(v)); }; window.__geo = () => JSON.stringify(LIVE.map(c => [c.log.length, c.isNear]));
 window.__tris = () => { const out = []; scene.traverse(o => { if (!o.isMesh && !o.isPoints) return; const g = o.geometry; const t = (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); out.push([(o.material.name || o.material.type) + (o.isInstancedMesh ? '[I' + o.count + ']' : '') + (o.castShadow ? 'S' : ''), t | 0]); }); return JSON.stringify(out.sort((a, b) => b[1] - a[1]).slice(0, 25)); };
 window.__dbg = () => JSON.stringify({c: camera.position.toArray().map(v => v | 0), t: controls.target.toArray().map(v => v | 0), calls: renderer.info.render.calls, tris: renderer.info.render.triangles, tex: renderer.info.memory.textures});
 function step(dt) {
@@ -820,8 +860,8 @@ function step(dt) {
   if (!walk.on && !chosen && !fly) { const k = walk.keys; const f = (k.has('KeyW') || k.has('ArrowUp') ? 1 : 0) - (k.has('KeyS') || k.has('ArrowDown') ? 1 : 0), sd = (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0) - (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0);
     if (f || sd) { const fw = controls.target.clone().sub(camera.position); fw.y = 0; fw.normalize(); const rt = V3(-fw.z, 0, fw.x); const sp = Math.max(8, camera.position.distanceTo(controls.target)) * 0.9 * dt * (k.has('ShiftLeft') ? 2.5 : 1); const mv = fw.multiplyScalar(f * sp).add(rt.multiplyScalar(sd * sp)); camera.position.add(mv); controls.target.add(mv); controls.autoRotate = false; } }
   if (walk.on) walkStep(dt);
-  else { if (fly) { const k = Math.min(1, (performance.now() - fly.t0) / 1800), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.q0, fly.q1, e); if (k >= 1) fly = null; }
-    if (chosen && !fly) controls.target.set(chosen.x, chosen.y + 3, chosen.z); controls.target.x = Math.max(-650, Math.min(650, controls.target.x)); controls.target.z = Math.max(-650, Math.min(650, controls.target.z)); controls.target.y = Math.max(0, Math.min(60, controls.target.y)); controls.update(); const gy = height(camera.position.x, camera.position.z) + 4; if (camera.position.y < gy) camera.position.y = gy; }
+  else { if (fly) { const k = Math.min(1, (performance.now() - fly.t0) / (fly.dur || 1800)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.q0, fly.q1, e); if (k >= 1) fly = null; }
+    if (chosen && !fly) controls.target.set(chosen.x, chosen.y + 3, chosen.z); controls.target.x = Math.max(-650, Math.min(650, controls.target.x)); controls.target.z = Math.max(-650, Math.min(650, controls.target.z)); controls.target.y = Math.max(0, Math.min(60, controls.target.y)); controls.update(); const gy = Math.max(height(camera.position.x, camera.position.z) + 4, roofFloor(camera.position.x, camera.position.z)); if (camera.position.y < gy) camera.position.y = gy; }
   smokeU.t.value = T; precipU.t.value = T; precipU.cam.value.copy(camera.position); waterMat.normalMap.offset.set(0, -T * 0.03); walkers(T);
   for (const c of clouds) c.position.x = c.userData.base.x + Math.sin(T * 0.01 * c.userData.sp) * 30;
   const fx = walk.on ? camera.position.x : controls.target.x, fz = walk.on ? camera.position.z : controls.target.z; { const dd = walk.on ? 60 : camera.position.distanceTo(controls.target), sk = Math.max(0.3, Math.min(1, dd / 420)); if (Math.abs(sk - (sun.userData.sk || 0)) > 0.04) { sun.userData.sk = sk; Object.assign(sun.shadow.camera, { left: -200 * sk, right: 200 * sk, top: 330 * sk, bottom: -330 * sk }); sun.shadow.camera.updateProjectionMatrix(); } }
